@@ -1,0 +1,1288 @@
+============================================================
+VOICE ASSISTANT CHAT HISTORY LOG
+Session started: 2025-07-07 12:41:34
+============================================================
+
+
+[12:41:48] CONVERSATION MEMORY UPDATE
+Total turns stored: 1/5
+----------------------------------------
+Turn 1:
+  User: Hello mic testing.
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:41:53] CONVERSATION MEMORY UPDATE
+Total turns stored: 2/5
+----------------------------------------
+Turn 1:
+  User: Hello mic testing.
+  Assistant: 
+
+Turn 2:
+  User: Okay, okay, it is working.
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:42:06] CONVERSATION MEMORY UPDATE
+Total turns stored: 3/5
+----------------------------------------
+Turn 1:
+  User: Hello mic testing.
+  Assistant: 
+
+Turn 2:
+  User: Okay, okay, it is working.
+  Assistant: 
+
+Turn 3:
+  User: Okay so you can see transcribing what I am saying but it is not responding in the back end there is an entire LL.
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:42:09] CONVERSATION MEMORY UPDATE
+Total turns stored: 4/5
+----------------------------------------
+Turn 1:
+  User: Hello mic testing.
+  Assistant: 
+
+Turn 2:
+  User: Okay, okay, it is working.
+  Assistant: 
+
+Turn 3:
+  User: Okay so you can see transcribing what I am saying but it is not responding in the back end there is an entire LL.
+  Assistant: 
+
+Turn 4:
+  User: is coin 3 1.7 billion.
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:42:11] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: Hello mic testing.
+  Assistant: 
+
+Turn 2:
+  User: Okay, okay, it is working.
+  Assistant: 
+
+Turn 3:
+  User: Okay so you can see transcribing what I am saying but it is not responding in the back end there is an entire LL.
+  Assistant: 
+
+Turn 4:
+  User: is coin 3 1.7 billion.
+  Assistant: 
+
+Turn 5:
+  User: for context.
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:42:18] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: Okay, okay, it is working.
+  Assistant: 
+
+Turn 2:
+  User: Okay so you can see transcribing what I am saying but it is not responding in the back end there is an entire LL.
+  Assistant: 
+
+Turn 3:
+  User: is coin 3 1.7 billion.
+  Assistant: 
+
+Turn 4:
+  User: for context.
+  Assistant: 
+
+Turn 5:
+  User: reason it is not responding because I am not saying anything useful like if I say anything  actionable.
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:42:20] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: Okay so you can see transcribing what I am saying but it is not responding in the back end there is an entire LL.
+  Assistant: 
+
+Turn 2:
+  User: is coin 3 1.7 billion.
+  Assistant: 
+
+Turn 3:
+  User: for context.
+  Assistant: 
+
+Turn 4:
+  User: reason it is not responding because I am not saying anything useful like if I say anything  actionable.
+  Assistant: 
+
+Turn 5:
+  User: for example.
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:42:33] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: is coin 3 1.7 billion.
+  Assistant: 
+
+Turn 2:
+  User: for context.
+  Assistant: 
+
+Turn 3:
+  User: reason it is not responding because I am not saying anything useful like if I say anything  actionable.
+  Assistant: 
+
+Turn 4:
+  User: for example.
+  Assistant: 
+
+Turn 5:
+  User: What is the capital of France?
+  Assistant: The capital of France is Paris.
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:42:38] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: for context.
+  Assistant: 
+
+Turn 2:
+  User: reason it is not responding because I am not saying anything useful like if I say anything  actionable.
+  Assistant: 
+
+Turn 3:
+  User: for example.
+  Assistant: 
+
+Turn 4:
+  User: What is the capital of France?
+  Assistant: The capital of France is Paris.
+
+Turn 5:
+  User: The first response usually takes a lot of time because it hasn't loaded into the RAM.
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:42:47] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: reason it is not responding because I am not saying anything useful like if I say anything  actionable.
+  Assistant: 
+
+Turn 2:
+  User: for example.
+  Assistant: 
+
+Turn 3:
+  User: What is the capital of France?
+  Assistant: The capital of France is Paris.
+
+Turn 4:
+  User: The first response usually takes a lot of time because it hasn't loaded into the RAM.
+  Assistant: 
+
+Turn 5:
+  User: What is the difference between a CPU and a GPU?
+  Assistant: The CPU (Central Processing Unit) is responsible for executing instructions and managing the overall operation of the computer. It handles complex tasks and is designed for general-purpose computing. The GPU (Graphics Processing Unit) is specialized for handling graphics and parallel processing tasks, making it ideal for gaming, machine learning, and other computationally intensive tasks.
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:43:08] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: for example.
+  Assistant: 
+
+Turn 2:
+  User: What is the capital of France?
+  Assistant: The capital of France is Paris.
+
+Turn 3:
+  User: The first response usually takes a lot of time because it hasn't loaded into the RAM.
+  Assistant: 
+
+Turn 4:
+  User: What is the difference between a CPU and a GPU?
+  Assistant: The CPU (Central Processing Unit) is responsible for executing instructions and managing the overall operation of the computer. It handles complex tasks and is designed for general-purpose computing. The GPU (Graphics Processing Unit) is specialized for handling graphics and parallel processing tasks, making it ideal for gaming, machine learning, and other computationally intensive tasks.
+
+Turn 5:
+  User: CPU Central Pro Executing Instruction  I cannot pause it
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:43:33] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: What is the capital of France?
+  Assistant: The capital of France is Paris.
+
+Turn 2:
+  User: The first response usually takes a lot of time because it hasn't loaded into the RAM.
+  Assistant: 
+
+Turn 3:
+  User: What is the difference between a CPU and a GPU?
+  Assistant: The CPU (Central Processing Unit) is responsible for executing instructions and managing the overall operation of the computer. It handles complex tasks and is designed for general-purpose computing. The GPU (Graphics Processing Unit) is specialized for handling graphics and parallel processing tasks, making it ideal for gaming, machine learning, and other computationally intensive tasks.
+
+Turn 4:
+  User: CPU Central Pro Executing Instruction  I cannot pause it
+  Assistant: 
+
+Turn 5:
+  User: So actionable classification and contextual classification did not want to do with LLM.  The reason is because if we send every single transcription to LLMs, it will use a lot of resources.  Why do we need to do such a simple thing with such a large model?  So used smaller, like mobile word model, it is mobile word.
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:43:46] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: The first response usually takes a lot of time because it hasn't loaded into the RAM.
+  Assistant: 
+
+Turn 2:
+  User: What is the difference between a CPU and a GPU?
+  Assistant: The CPU (Central Processing Unit) is responsible for executing instructions and managing the overall operation of the computer. It handles complex tasks and is designed for general-purpose computing. The GPU (Graphics Processing Unit) is specialized for handling graphics and parallel processing tasks, making it ideal for gaming, machine learning, and other computationally intensive tasks.
+
+Turn 3:
+  User: CPU Central Pro Executing Instruction  I cannot pause it
+  Assistant: 
+
+Turn 4:
+  User: So actionable classification and contextual classification did not want to do with LLM.  The reason is because if we send every single transcription to LLMs, it will use a lot of resources.  Why do we need to do such a simple thing with such a large model?  So used smaller, like mobile word model, it is mobile word.
+  Assistant: 
+
+Turn 5:
+  User: for it so it is lightweight and it does a good job. I had made a custom data set by using
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:43:53] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: What is the difference between a CPU and a GPU?
+  Assistant: The CPU (Central Processing Unit) is responsible for executing instructions and managing the overall operation of the computer. It handles complex tasks and is designed for general-purpose computing. The GPU (Graphics Processing Unit) is specialized for handling graphics and parallel processing tasks, making it ideal for gaming, machine learning, and other computationally intensive tasks.
+
+Turn 2:
+  User: CPU Central Pro Executing Instruction  I cannot pause it
+  Assistant: 
+
+Turn 3:
+  User: So actionable classification and contextual classification did not want to do with LLM.  The reason is because if we send every single transcription to LLMs, it will use a lot of resources.  Why do we need to do such a simple thing with such a large model?  So used smaller, like mobile word model, it is mobile word.
+  Assistant: 
+
+Turn 4:
+  User: for it so it is lightweight and it does a good job. I had made a custom data set by using
+  Assistant: 
+
+Turn 5:
+  User: actionable classifier works good context table is not very good yet
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:44:00] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: CPU Central Pro Executing Instruction  I cannot pause it
+  Assistant: 
+
+Turn 2:
+  User: So actionable classification and contextual classification did not want to do with LLM.  The reason is because if we send every single transcription to LLMs, it will use a lot of resources.  Why do we need to do such a simple thing with such a large model?  So used smaller, like mobile word model, it is mobile word.
+  Assistant: 
+
+Turn 3:
+  User: for it so it is lightweight and it does a good job. I had made a custom data set by using
+  Assistant: 
+
+Turn 4:
+  User: actionable classifier works good context table is not very good yet
+  Assistant: 
+
+Turn 5:
+  User: as you can see it is same contextual like the data set was not very good that's why it is working like
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:44:16] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: So actionable classification and contextual classification did not want to do with LLM.  The reason is because if we send every single transcription to LLMs, it will use a lot of resources.  Why do we need to do such a simple thing with such a large model?  So used smaller, like mobile word model, it is mobile word.
+  Assistant: 
+
+Turn 2:
+  User: for it so it is lightweight and it does a good job. I had made a custom data set by using
+  Assistant: 
+
+Turn 3:
+  User: actionable classifier works good context table is not very good yet
+  Assistant: 
+
+Turn 4:
+  User: as you can see it is same contextual like the data set was not very good that's why it is working like
+  Assistant: 
+
+Turn 5:
+  User: That's actually I find, I fine tuned it two times. The first time tunes working with well  with contextual and not with actionable. So I fine tuned both times.
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:44:21] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: for it so it is lightweight and it does a good job. I had made a custom data set by using
+  Assistant: 
+
+Turn 2:
+  User: actionable classifier works good context table is not very good yet
+  Assistant: 
+
+Turn 3:
+  User: as you can see it is same contextual like the data set was not very good that's why it is working like
+  Assistant: 
+
+Turn 4:
+  User: That's actually I find, I fine tuned it two times. The first time tunes working with well  with contextual and not with actionable. So I fine tuned both times.
+  Assistant: 
+
+Turn 5:
+  User: Yeah, the data I made it myself like
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:44:24] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: actionable classifier works good context table is not very good yet
+  Assistant: 
+
+Turn 2:
+  User: as you can see it is same contextual like the data set was not very good that's why it is working like
+  Assistant: 
+
+Turn 3:
+  User: That's actually I find, I fine tuned it two times. The first time tunes working with well  with contextual and not with actionable. So I fine tuned both times.
+  Assistant: 
+
+Turn 4:
+  User: Yeah, the data I made it myself like
+  Assistant: 
+
+Turn 5:
+  User: like made a very diverse dataset like
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:44:41] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: as you can see it is same contextual like the data set was not very good that's why it is working like
+  Assistant: 
+
+Turn 2:
+  User: That's actually I find, I fine tuned it two times. The first time tunes working with well  with contextual and not with actionable. So I fine tuned both times.
+  Assistant: 
+
+Turn 3:
+  User: Yeah, the data I made it myself like
+  Assistant: 
+
+Turn 4:
+  User: like made a very diverse dataset like
+  Assistant: 
+
+Turn 5:
+  User: and after I tested it, there were a lot of false positives, false negatives, you know,  so I like grabbed all those examples, I augmented all those data and created more diverse data  set with that.
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:44:49] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: That's actually I find, I fine tuned it two times. The first time tunes working with well  with contextual and not with actionable. So I fine tuned both times.
+  Assistant: 
+
+Turn 2:
+  User: Yeah, the data I made it myself like
+  Assistant: 
+
+Turn 3:
+  User: like made a very diverse dataset like
+  Assistant: 
+
+Turn 4:
+  User: and after I tested it, there were a lot of false positives, false negatives, you know,  so I like grabbed all those examples, I augmented all those data and created more diverse data  set with that.
+  Assistant: 
+
+Turn 5:
+  User: So it also has memory, I did not show the memory capability in my first demo as well.
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:44:52] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: Yeah, the data I made it myself like
+  Assistant: 
+
+Turn 2:
+  User: like made a very diverse dataset like
+  Assistant: 
+
+Turn 3:
+  User: and after I tested it, there were a lot of false positives, false negatives, you know,  so I like grabbed all those examples, I augmented all those data and created more diverse data  set with that.
+  Assistant: 
+
+Turn 4:
+  User: So it also has memory, I did not show the memory capability in my first demo as well.
+  Assistant: 
+
+Turn 5:
+  User: you're using.
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:44:59] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: like made a very diverse dataset like
+  Assistant: 
+
+Turn 2:
+  User: and after I tested it, there were a lot of false positives, false negatives, you know,  so I like grabbed all those examples, I augmented all those data and created more diverse data  set with that.
+  Assistant: 
+
+Turn 3:
+  User: So it also has memory, I did not show the memory capability in my first demo as well.
+  Assistant: 
+
+Turn 4:
+  User: you're using.
+  Assistant: 
+
+Turn 5:
+  User: GPT and Gemini both like yeah it is custom made so
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:45:01] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: and after I tested it, there were a lot of false positives, false negatives, you know,  so I like grabbed all those examples, I augmented all those data and created more diverse data  set with that.
+  Assistant: 
+
+Turn 2:
+  User: So it also has memory, I did not show the memory capability in my first demo as well.
+  Assistant: 
+
+Turn 3:
+  User: you're using.
+  Assistant: 
+
+Turn 4:
+  User: GPT and Gemini both like yeah it is custom made so
+  Assistant: 
+
+Turn 5:
+  User: Yeah, generated data set.
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:45:05] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: So it also has memory, I did not show the memory capability in my first demo as well.
+  Assistant: 
+
+Turn 2:
+  User: you're using.
+  Assistant: 
+
+Turn 3:
+  User: GPT and Gemini both like yeah it is custom made so
+  Assistant: 
+
+Turn 4:
+  User: Yeah, generated data set.
+  Assistant: 
+
+Turn 5:
+  User: with my name.
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:45:07] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: you're using.
+  Assistant: 
+
+Turn 2:
+  User: GPT and Gemini both like yeah it is custom made so
+  Assistant: 
+
+Turn 3:
+  User: Yeah, generated data set.
+  Assistant: 
+
+Turn 4:
+  User: with my name.
+  Assistant: 
+
+Turn 5:
+  User: Are you open?
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:45:12] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: GPT and Gemini both like yeah it is custom made so
+  Assistant: 
+
+Turn 2:
+  User: Yeah, generated data set.
+  Assistant: 
+
+Turn 3:
+  User: with my name.
+  Assistant: 
+
+Turn 4:
+  User: Are you open?
+  Assistant: 
+
+Turn 5:
+  User: up in.
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:45:18] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: Yeah, generated data set.
+  Assistant: 
+
+Turn 2:
+  User: with my name.
+  Assistant: 
+
+Turn 3:
+  User: Are you open?
+  Assistant: 
+
+Turn 4:
+  User: up in.
+  Assistant: 
+
+Turn 5:
+  User: Tell me my name.
+  Assistant: Your name is Pranjal Pravesh.
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:45:23] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: with my name.
+  Assistant: 
+
+Turn 2:
+  User: Are you open?
+  Assistant: 
+
+Turn 3:
+  User: up in.
+  Assistant: 
+
+Turn 4:
+  User: Tell me my name.
+  Assistant: Your name is Pranjal Pravesh.
+
+Turn 5:
+  User: You name it, Beige.  You got it.
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:45:25] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: Are you open?
+  Assistant: 
+
+Turn 2:
+  User: up in.
+  Assistant: 
+
+Turn 3:
+  User: Tell me my name.
+  Assistant: Your name is Pranjal Pravesh.
+
+Turn 4:
+  User: You name it, Beige.  You got it.
+  Assistant: 
+
+Turn 5:
+  User: Okay.
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:45:41] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: up in.
+  Assistant: 
+
+Turn 2:
+  User: Tell me my name.
+  Assistant: Your name is Pranjal Pravesh.
+
+Turn 3:
+  User: You name it, Beige.  You got it.
+  Assistant: 
+
+Turn 4:
+  User: Okay.
+  Assistant: 
+
+Turn 5:
+  User: Yeah, it is there in context. I said it like earlier, I had said, my name is  Pranjil Pravesh and I get stored it in memory and that I asked it, retrieved it.
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:45:52] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: Tell me my name.
+  Assistant: Your name is Pranjal Pravesh.
+
+Turn 2:
+  User: You name it, Beige.  You got it.
+  Assistant: 
+
+Turn 3:
+  User: Okay.
+  Assistant: 
+
+Turn 4:
+  User: Yeah, it is there in context. I said it like earlier, I had said, my name is  Pranjil Pravesh and I get stored it in memory and that I asked it, retrieved it.
+  Assistant: 
+
+Turn 5:
+  User: Of course, it has a lot of limitations because I have used a very simple method for ag and this memory storage
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:45:54] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: You name it, Beige.  You got it.
+  Assistant: 
+
+Turn 2:
+  User: Okay.
+  Assistant: 
+
+Turn 3:
+  User: Yeah, it is there in context. I said it like earlier, I had said, my name is  Pranjil Pravesh and I get stored it in memory and that I asked it, retrieved it.
+  Assistant: 
+
+Turn 4:
+  User: Of course, it has a lot of limitations because I have used a very simple method for ag and this memory storage
+  Assistant: 
+
+Turn 5:
+  User: First prototype
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:45:59] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: Okay.
+  Assistant: 
+
+Turn 2:
+  User: Yeah, it is there in context. I said it like earlier, I had said, my name is  Pranjil Pravesh and I get stored it in memory and that I asked it, retrieved it.
+  Assistant: 
+
+Turn 3:
+  User: Of course, it has a lot of limitations because I have used a very simple method for ag and this memory storage
+  Assistant: 
+
+Turn 4:
+  User: First prototype
+  Assistant: 
+
+Turn 5:
+  User: In the iOS part, there is speaker dirugation as well as speaker on.
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:46:06] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: Yeah, it is there in context. I said it like earlier, I had said, my name is  Pranjil Pravesh and I get stored it in memory and that I asked it, retrieved it.
+  Assistant: 
+
+Turn 2:
+  User: Of course, it has a lot of limitations because I have used a very simple method for ag and this memory storage
+  Assistant: 
+
+Turn 3:
+  User: First prototype
+  Assistant: 
+
+Turn 4:
+  User: In the iOS part, there is speaker dirugation as well as speaker on.
+  Assistant: 
+
+Turn 5:
+  User: currently working on that. You can also do tool calls. There are three tools.
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:46:09] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: Of course, it has a lot of limitations because I have used a very simple method for ag and this memory storage
+  Assistant: 
+
+Turn 2:
+  User: First prototype
+  Assistant: 
+
+Turn 3:
+  User: In the iOS part, there is speaker dirugation as well as speaker on.
+  Assistant: 
+
+Turn 4:
+  User: currently working on that. You can also do tool calls. There are three tools.
+  Assistant: 
+
+Turn 5:
+  User: calculator second is weather checking
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:46:21] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: First prototype
+  Assistant: 
+
+Turn 2:
+  User: In the iOS part, there is speaker dirugation as well as speaker on.
+  Assistant: 
+
+Turn 3:
+  User: currently working on that. You can also do tool calls. There are three tools.
+  Assistant: 
+
+Turn 4:
+  User: calculator second is weather checking
+  Assistant: 
+
+Turn 5:
+  User: Third is Google Calendar. Google Calendar I have not set up because like we have to do some extra things  Not just simply paste the API keys and it will work
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:46:28] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: In the iOS part, there is speaker dirugation as well as speaker on.
+  Assistant: 
+
+Turn 2:
+  User: currently working on that. You can also do tool calls. There are three tools.
+  Assistant: 
+
+Turn 3:
+  User: calculator second is weather checking
+  Assistant: 
+
+Turn 4:
+  User: Third is Google Calendar. Google Calendar I have not set up because like we have to do some extra things  Not just simply paste the API keys and it will work
+  Assistant: 
+
+Turn 5:
+  User: And if the radius of a circle is 7 centimeters, then
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:46:31] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: currently working on that. You can also do tool calls. There are three tools.
+  Assistant: 
+
+Turn 2:
+  User: calculator second is weather checking
+  Assistant: 
+
+Turn 3:
+  User: Third is Google Calendar. Google Calendar I have not set up because like we have to do some extra things  Not just simply paste the API keys and it will work
+  Assistant: 
+
+Turn 4:
+  User: And if the radius of a circle is 7 centimeters, then
+  Assistant: 
+
+Turn 5:
+  User: Okay
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:46:40] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: calculator second is weather checking
+  Assistant: 
+
+Turn 2:
+  User: Third is Google Calendar. Google Calendar I have not set up because like we have to do some extra things  Not just simply paste the API keys and it will work
+  Assistant: 
+
+Turn 3:
+  User: And if the radius of a circle is 7 centimeters, then
+  Assistant: 
+
+Turn 4:
+  User: Okay
+  Assistant: 
+
+Turn 5:
+  User: If the radius of a circle is 7 cm, then what is the area?
+  Assistant: 🧮 **pi*7^2 = 153.93804**
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:46:48] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: Third is Google Calendar. Google Calendar I have not set up because like we have to do some extra things  Not just simply paste the API keys and it will work
+  Assistant: 
+
+Turn 2:
+  User: And if the radius of a circle is 7 centimeters, then
+  Assistant: 
+
+Turn 3:
+  User: Okay
+  Assistant: 
+
+Turn 4:
+  User: If the radius of a circle is 7 cm, then what is the area?
+  Assistant: 🧮 **pi*7^2 = 153.93804**
+
+Turn 5:
+  User: the response has not been formatted
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:46:52] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: And if the radius of a circle is 7 centimeters, then
+  Assistant: 
+
+Turn 2:
+  User: Okay
+  Assistant: 
+
+Turn 3:
+  User: If the radius of a circle is 7 cm, then what is the area?
+  Assistant: 🧮 **pi*7^2 = 153.93804**
+
+Turn 4:
+  User: the response has not been formatted
+  Assistant: 
+
+Turn 5:
+  User: I could have made it better.
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:46:54] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: Okay
+  Assistant: 
+
+Turn 2:
+  User: If the radius of a circle is 7 cm, then what is the area?
+  Assistant: 🧮 **pi*7^2 = 153.93804**
+
+Turn 3:
+  User: the response has not been formatted
+  Assistant: 
+
+Turn 4:
+  User: I could have made it better.
+  Assistant: 
+
+Turn 5:
+  User: No.
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:47:03] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: If the radius of a circle is 7 cm, then what is the area?
+  Assistant: 🧮 **pi*7^2 = 153.93804**
+
+Turn 2:
+  User: the response has not been formatted
+  Assistant: 
+
+Turn 3:
+  User: I could have made it better.
+  Assistant: 
+
+Turn 4:
+  User: No.
+  Assistant: 
+
+Turn 5:
+  User: What is the current weather in New Delhi?
+  Assistant: Weather in New Delhi, India:, 36°C, Overcast , (feels like 42°C), Humidity: 46%, Wind: 6 km/h S
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:47:16] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: the response has not been formatted
+  Assistant: 
+
+Turn 2:
+  User: I could have made it better.
+  Assistant: 
+
+Turn 3:
+  User: No.
+  Assistant: 
+
+Turn 4:
+  User: What is the current weather in New Delhi?
+  Assistant: Weather in New Delhi, India:, 36°C, Overcast , (feels like 42°C), Humidity: 46%, Wind: 6 km/h S
+
+Turn 5:
+  User: Delhi, India 33 cells, it feels like 42% just per hour.
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:47:19] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: I could have made it better.
+  Assistant: 
+
+Turn 2:
+  User: No.
+  Assistant: 
+
+Turn 3:
+  User: What is the current weather in New Delhi?
+  Assistant: Weather in New Delhi, India:, 36°C, Overcast , (feels like 42°C), Humidity: 46%, Wind: 6 km/h S
+
+Turn 4:
+  User: Delhi, India 33 cells, it feels like 42% just per hour.
+  Assistant: 
+
+Turn 5:
+  User: Okay.
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:47:26] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: No.
+  Assistant: 
+
+Turn 2:
+  User: What is the current weather in New Delhi?
+  Assistant: Weather in New Delhi, India:, 36°C, Overcast , (feels like 42°C), Humidity: 46%, Wind: 6 km/h S
+
+Turn 3:
+  User: Delhi, India 33 cells, it feels like 42% just per hour.
+  Assistant: 
+
+Turn 4:
+  User: Okay.
+  Assistant: 
+
+Turn 5:
+  User: Okay so I think this is all in the first prototype with like one month
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:47:31] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: What is the current weather in New Delhi?
+  Assistant: Weather in New Delhi, India:, 36°C, Overcast , (feels like 42°C), Humidity: 46%, Wind: 6 km/h S
+
+Turn 2:
+  User: Delhi, India 33 cells, it feels like 42% just per hour.
+  Assistant: 
+
+Turn 3:
+  User: Okay.
+  Assistant: 
+
+Turn 4:
+  User: Okay so I think this is all in the first prototype with like one month
+  Assistant: 
+
+Turn 5:
+  User: so after that we have made a little bit progress into it's rotor type as well but
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:47:46] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: Delhi, India 33 cells, it feels like 42% just per hour.
+  Assistant: 
+
+Turn 2:
+  User: Okay.
+  Assistant: 
+
+Turn 3:
+  User: Okay so I think this is all in the first prototype with like one month
+  Assistant: 
+
+Turn 4:
+  User: so after that we have made a little bit progress into it's rotor type as well but
+  Assistant: 
+
+Turn 5:
+  User: not work as expected. So I can also show what we have done so far in iOS. Like we haven't  done much. We have only done speaker transcription and diarization. Yes sir.
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+
+
+[12:47:49] CONVERSATION MEMORY UPDATE
+Total turns stored: 5/5
+----------------------------------------
+Turn 1:
+  User: Okay.
+  Assistant: 
+
+Turn 2:
+  User: Okay so I think this is all in the first prototype with like one month
+  Assistant: 
+
+Turn 3:
+  User: so after that we have made a little bit progress into it's rotor type as well but
+  Assistant: 
+
+Turn 4:
+  User: not work as expected. So I can also show what we have done so far in iOS. Like we haven't  done much. We have only done speaker transcription and diarization. Yes sir.
+  Assistant: 
+
+Turn 5:
+  User: Okay, so I should...
+  Assistant: 
+
+----------------------------------------
+END OF MEMORY UPDATE
+

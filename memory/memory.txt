@@ -1,0 +1,25 @@
+[2025-07-06 21:33:25] Do you know about a show on Apple TV called Silo?
+[2025-07-06 21:33:43] Tell me about a show on Apple TV called Silo
+[2025-07-06 21:37:28] My name is Pranjal Pravesh.
+[2025-07-06 21:37:44] I am 22 years old
+[2025-07-06 21:37:53] I currently study in IIT Delhi.
+[2025-07-06 21:41:49] Tell me my name and my age.
+[2025-07-06 21:43:14] fighting as a business class 12.
+[2025-07-06 21:44:29] Thank you sir.
+[2025-07-06 21:44:56] What is the current weather in New Delhi?
+[2025-07-06 21:45:16] schedule a meeting on my google calendar tomorrow at 1pm
+[2025-07-06 22:06:33] can also do tool callings. For example, if I provide correct IPA, it can provide me the  correct weather in New Delhi or it can schedule meetings in my calendar or it can tell me what  are the upcoming meetings and respond to me when it is coming. So these sort of tasks  are possible.
+[2025-07-06 22:07:06] this is the initial version  this is the first version  it has a lot of features
+[2025-07-06 22:07:19] patient.
+[2025-07-07 12:42:09] is coin 3 1.7 billion.
+[2025-07-07 12:42:38] The first response usually takes a lot of time because it hasn't loaded into the RAM.
+[2025-07-07 12:43:46] for it so it is lightweight and it does a good job. I had made a custom data set by using
+[2025-07-07 12:44:49] So it also has memory, I did not show the memory capability in my first demo as well.
+[2025-07-07 12:44:59] GPT and Gemini both like yeah it is custom made so
+[2025-07-07 12:45:52] Of course, it has a lot of limitations because I have used a very simple method for ag and this memory storage
+[2025-07-07 12:45:59] In the iOS part, there is speaker dirugation as well as speaker on.
+[2025-07-07 12:46:06] currently working on that. You can also do tool calls. There are three tools.
+[2025-07-07 12:46:09] calculator second is weather checking
+[2025-07-07 12:46:21] Third is Google Calendar. Google Calendar I have not set up because like we have to do some extra things  Not just simply paste the API keys and it will work
+[2025-07-07 12:47:03] What is the current weather in New Delhi?
+[2025-07-07 12:47:16] Delhi, India 33 cells, it feels like 42% just per hour.

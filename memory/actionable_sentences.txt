@@ -1,0 +1,33 @@
+======================================================================
+ACTIONABLE SENTENCES DATA COLLECTION LOG
+Log started: 2025-07-06 19:45:15
+======================================================================
+
+Format: [TIMESTAMP] CONFIDENCE=X.XX | TEXT
+
+[2025-07-06 21:32:08] CONFIDENCE=0.994 | What is the meaning of life?
+[2025-07-06 21:32:43] CONFIDENCE=0.772 | Do you know what is the difference between a CPU and a GPU?
+[2025-07-06 21:33:40] CONFIDENCE=0.998 | Tell me about a show on Apple TV called Silo
+[2025-07-06 21:36:15] CONFIDENCE=0.994 | What is the meaning of life?
+[2025-07-06 21:38:01] CONFIDENCE=0.990 | Tell me everything you know about me.
+[2025-07-06 21:38:14] CONFIDENCE=0.920 | Tell me my name.
+[2025-07-06 21:38:21] CONFIDENCE=0.998 | What is my current age?
+[2025-07-06 21:38:39] CONFIDENCE=0.973 | Tell me where I studied.
+[2025-07-06 21:38:53] CONFIDENCE=0.998 | What is the difference between a CPU and a GPU?
+[2025-07-06 21:39:39] CONFIDENCE=0.980 | What are some illegal activities that are not illegal in India?
+[2025-07-06 21:40:38] CONFIDENCE=0.772 | If the radius of a circle is 77 cm then what is the area?
+[2025-07-06 21:41:47] CONFIDENCE=0.998 | Tell me my name and my age.
+[2025-07-06 21:44:41] CONFIDENCE=0.804 | reset.
+[2025-07-06 21:44:54] CONFIDENCE=0.998 | What is the current weather in New Delhi?
+[2025-07-06 21:45:14] CONFIDENCE=1.000 | schedule a meeting on my google calendar tomorrow at 1pm
+[2025-07-06 21:45:26] CONFIDENCE=0.994 | What is the meaning of life?
+[2025-07-06 22:04:48] CONFIDENCE=0.571 | Where is India located?
+[2025-07-06 22:05:29] CONFIDENCE=0.998 | What is the difference between a CPU and a GPU?
+[2025-07-06 22:06:44] CONFIDENCE=0.962 | The radius of a circle is 7 cm, then what is the area?
+[2025-07-06 22:07:15] CONFIDENCE=0.920 | Tell me my name.
+[2025-07-06 22:07:28] CONFIDENCE=0.978 | What is my age?
+[2025-07-07 12:42:23] CONFIDENCE=0.999 | What is the capital of France?
+[2025-07-07 12:42:44] CONFIDENCE=0.998 | What is the difference between a CPU and a GPU?
+[2025-07-07 12:45:17] CONFIDENCE=0.920 | Tell me my name.
+[2025-07-07 12:46:38] CONFIDENCE=0.853 | If the radius of a circle is 7 cm, then what is the area?
+[2025-07-07 12:47:00] CONFIDENCE=0.998 | What is the current weather in New Delhi?

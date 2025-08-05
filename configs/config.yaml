@@ -55,9 +55,9 @@ conversation_memory:
 
 # Gating Classifiers settings
 gating_classifiers:
-  actionable_model_path: "./models/mobilebert-finetuned-actionable"  # Path to actionable classifier model
+  actionable_model_path: "./models/mobilebert-finetuned-actionable-v2"  # Path to actionable classifier model
   actionable_threshold: 0.5  # Confidence threshold for actionable classification
-  contextable_model_path: "./models/mobilebert-finetuned-contextable"  # Path to contextable classifier model
+  contextable_model_path: "./models/mobilebert-finetuned-contextable-v2"  # Path to contextable classifier model
   contextable_threshold: 0.6  # Confidence threshold for contextable classification
 
 # Weatherstack API settings (NOT RECOMMENDED - Use .env file instead)

@@ -490,7 +490,7 @@ class VoiceAssistant:
                 self.conversation_memory.add_turn(self.last_transcript, self.last_response)
             else:
                 # For non-actionable inputs, just acknowledge
-                self.last_response = "I heard you, but I'm not sure what action to take."
+                self.last_response = ""
                 self.llm_response_time = 0  # Reset LLM time since we didn't use it
                 
                 # Add this conversation turn to memory (even for non-actionable responses)
