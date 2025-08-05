@@ -11,6 +11,7 @@ import httpx
 from dataclasses import dataclass
 import os
 from dotenv import load_dotenv
+from .tool_adapter import ToolHub, ProtocolType
 
 # Load environment variables
 load_dotenv()
@@ -35,6 +36,7 @@ class MCPManager:
         self.servers: Dict[str, MCPServer] = {}
         self.active_connections: Dict[str, Any] = {}
         self.available_tools: Dict[str, List[Dict]] = {}
+        self.tool_hub = ToolHub()  # Unified tool interface
         
     def add_server(self, server: MCPServer):
         """Add an MCP server configuration"""
@@ -90,6 +92,47 @@ class MCPManager:
         
         self.add_server(server)
         
+    def add_brave_search_server(self, name: str = "brave-search", use_docker: bool = False):
+        """Add Brave Search MCP server with NPX (Docker version has transport issues)"""
+        # Get environment variable
+        brave_api_key = os.getenv("BRAVE_API_KEY")
+        
+        if not brave_api_key:
+            raise ValueError("BRAVE_API_KEY must be set in .env file")
+        
+        env_vars = {
+            "BRAVE_API_KEY": brave_api_key
+        }
+        
+        if use_docker:
+            # Docker version runs HTTP server on port 8080
+            server = MCPServer(
+                name=name,
+                command="docker",
+                args=[
+                    "run", "-d", "--rm",
+                    "-p", "8080:8080",
+                    "-e", "BRAVE_API_KEY",
+                    "mcp/brave-search"
+                ],
+                env=env_vars,
+                transport="http",  # Mark as HTTP transport
+                host="localhost",
+                port=8080,
+                url="http://localhost:8080"
+            )
+        else:
+            # Use NPX version which supports stdio transport
+            server = MCPServer(
+                name=name,
+                command="npx",
+                args=["-y", "@modelcontextprotocol/server-brave-search"],
+                env=env_vars,
+                transport="stdio"
+            )
+        
+        self.add_server(server)
+        
     async def start_server(self, server_name: str) -> bool:
         """Start an MCP server"""
         if server_name not in self.servers:
@@ -103,6 +146,8 @@ class MCPManager:
                 return await self._start_stdio_server(server)
             elif server.transport == "sse":
                 return await self._start_sse_server(server)
+            elif server.transport == "http":
+                return await self._start_http_server(server)
             else:
                 self.logger.error(f"Unsupported transport: {server.transport}")
                 return False
@@ -110,6 +155,18 @@ class MCPManager:
         except Exception as e:
             self.logger.error(f"Failed to start server {server_name}: {e}")
             return False
+    
+    async def start_all_servers(self) -> Dict[str, bool]:
+        """Start all configured servers"""
+        results = {}
+        for server_name in self.servers.keys():
+            if server_name not in self.active_connections:
+                self.logger.info(f"Starting server: {server_name}")
+                results[server_name] = await self.start_server(server_name)
+            else:
+                self.logger.info(f"Server {server_name} already running")
+                results[server_name] = True
+        return results
     
     async def _start_stdio_server(self, server: MCPServer) -> bool:
         """Start an MCP server using stdio transport"""
@@ -177,6 +234,65 @@ class MCPManager:
             self.logger.error(f"Failed to connect to SSE server {server.name}: {e}")
             return False
     
+    async def _start_http_server(self, server: MCPServer) -> bool:
+        """Start an HTTP MCP server (like Brave Search Docker)"""
+        try:
+            # Create environment for subprocess
+            env = os.environ.copy()
+            env.update(server.env)
+            
+            # Start the Docker container in detached mode
+            process = await asyncio.create_subprocess_exec(
+                server.command,
+                *server.args,
+                stdout=asyncio.subprocess.PIPE,
+                stderr=asyncio.subprocess.PIPE,
+                env=env
+            )
+            
+            self.active_connections[server.name] = {
+                "process": process,
+                "transport": "http",
+                "url": server.url
+            }
+            
+            # Wait for the HTTP server to be ready
+            base_url = server.url
+            max_retries = 30
+            retry_delay = 1
+            
+            for attempt in range(max_retries):
+                try:
+                    async with httpx.AsyncClient() as client:
+                        response = await client.get(f"{base_url}/", timeout=5.0)
+                        if response.status_code in [200, 404]:  # Server is responding
+                            self.logger.info(f"HTTP server {server.name} is ready")
+                            
+                            # Discover tools using the ToolHub
+                            tools = await self.tool_hub.discover_http_tools(server.name, base_url)
+                            if tools:
+                                self.available_tools[server.name] = tools
+                                self.logger.info(f"Discovered {len(tools)} tools from HTTP server {server.name}")
+                            else:
+                                self.logger.warning(f"No tools discovered from HTTP server {server.name}")
+                            
+                            return True
+                            
+                except Exception as e:
+                    if attempt < max_retries - 1:
+                        self.logger.debug(f"Attempt {attempt + 1}: HTTP server not ready yet: {e}")
+                        await asyncio.sleep(retry_delay)
+                    else:
+                        self.logger.error(f"HTTP server {server.name} failed to start: {e}")
+                        return False
+            
+            self.logger.error(f"HTTP server {server.name} did not become ready in time")
+            return False
+            
+        except Exception as e:
+            self.logger.error(f"Failed to start HTTP server {server.name}: {e}")
+            return False
+    
     async def _initialize_mcp_connection(self, server_name: str):
         """Initialize MCP protocol connection and discover tools"""
         try:
@@ -229,6 +345,12 @@ class MCPManager:
                 tools = response["result"].get("tools", [])
                 self.available_tools[server_name] = tools
                 self.logger.info(f"Discovered {len(tools)} tools for {server_name}")
+                
+                # Register tools with ToolHub for unified access
+                connection = self.active_connections.get(server_name)
+                if connection and connection.get("transport") == "stdio":
+                    process = connection.get("process")
+                    self.tool_hub.register_stdio_tools(server_name, tools, process)
                 
                 # Log tool names
                 for tool in tools:
@@ -344,35 +466,28 @@ class MCPManager:
             await client.post(url, json=notification)
     
     async def call_tool(self, server_name: str, tool_name: str, arguments: Dict) -> Optional[Dict]:
-        """Call a tool on an MCP server"""
-        if server_name not in self.active_connections:
-            self.logger.error(f"Server {server_name} not connected")
-            return None
-        
-        # Check if tool exists
-        server_tools = self.available_tools.get(server_name, [])
-        tool_exists = any(tool.get("name") == tool_name for tool in server_tools)
-        
-        if not tool_exists:
-            self.logger.error(f"Tool {tool_name} not found on server {server_name}")
-            return None
-        
-        # Prepare tool call request
-        call_request = {
-            "jsonrpc": "2.0",
-            "id": int(time.time()),
-            "method": "tools/call",
-            "params": {
-                "name": tool_name,
-                "arguments": arguments
-            }
-        }
-        
-        return await self._send_request(server_name, call_request)
+        """Call a tool on an MCP server using the unified ToolHub interface"""
+        # Use ToolHub for unified tool calling across all protocols
+        return await self.tool_hub.call_tool(tool_name, arguments)
     
     def get_all_tools(self) -> Dict[str, List[Dict]]:
         """Get all available tools from all servers"""
-        return self.available_tools.copy()
+        # Merge tools from both the legacy interface and ToolHub
+        all_tools = self.available_tools.copy()
+        hub_tools = self.tool_hub.get_all_tools()
+        
+        # Merge ToolHub tools (these will include protocol info)
+        for server_name, tools in hub_tools.items():
+            if server_name in all_tools:
+                # Update existing tools with protocol info
+                for tool in tools:
+                    for existing_tool in all_tools[server_name]:
+                        if existing_tool.get('name') == tool.get('name'):
+                            existing_tool['protocol'] = tool.get('protocol')
+            else:
+                all_tools[server_name] = tools
+        
+        return all_tools
     
     def get_server_tools(self, server_name: str) -> List[Dict]:
         """Get tools for a specific server"""

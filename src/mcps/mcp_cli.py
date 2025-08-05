@@ -54,6 +54,56 @@ class MCPCLIInterface:
         except Exception as e:
             self.console.print(f"[bold red]❌ Error adding Slack server: {e}[/bold red]")
     
+    async def add_brave_search_server(self, use_docker: bool = True):
+        """Add and configure Brave Search MCP server"""
+        try:
+            self.console.print("[bold blue]Adding Brave Search MCP Server...[/bold blue]")
+            
+            # Check if .env file exists and has required variables
+            import os
+            if not os.path.exists('.env'):
+                self.console.print("[bold red]No .env file found![/bold red]")
+                self.console.print("Please create a .env file with the following variables:")
+                self.console.print("BRAVE_API_KEY=your-brave-api-key-here")
+                return
+            
+            self.manager.add_brave_search_server(use_docker=use_docker)
+            self.console.print(f"[green]✅ Brave Search server added (using {'Docker' if use_docker else 'NPX'})[/green]")
+            
+        except ValueError as e:
+            self.console.print(f"[bold red]❌ Configuration Error: {e}[/bold red]")
+            self.console.print("\nPlease ensure your .env file contains:")
+            self.console.print("BRAVE_API_KEY=your-brave-api-key-here")
+            
+        except Exception as e:
+            self.console.print(f"[bold red]❌ Error adding Brave Search server: {e}[/bold red]")
+    
+    async def start_all_servers(self):
+        """Start all configured servers"""
+        if not self.manager.servers:
+            self.console.print("[yellow]No servers configured[/yellow]")
+            return
+        
+        self.console.print("[bold blue]Starting all configured servers...[/bold blue]")
+        results = await self.manager.start_all_servers()
+        
+        # Display results
+        table = Table(title="Server Startup Results")
+        table.add_column("Server", style="cyan")
+        table.add_column("Status", style="bold")
+        table.add_column("Tools Count", style="green")
+        
+        for server_name, success in results.items():
+            status = "🟢 Started" if success else "🔴 Failed"
+            tools_count = len(self.manager.get_server_tools(server_name))
+            table.add_row(server_name, status, str(tools_count))
+        
+        self.console.print(table)
+        
+        # Show all tools
+        if any(results.values()):
+            await self.list_tools()
+    
     async def start_server(self, server_name: str):
         """Start an MCP server"""
         self.console.print(f"[bold blue]Starting MCP server: {server_name}...[/bold blue]")
@@ -237,13 +287,16 @@ class MCPCLIInterface:
         self.console.print(Panel(
             "[bold blue]MCP Server Manager - Interactive Mode[/bold blue]\n"
             "Available commands:\n"
-            "1. add-slack - Add Slack MCP server\n"
-            "2. list-servers - List all servers\n"
-            "3. start <server> - Start a server\n"
-            "4. stop <server> - Stop a server\n"
-            "5. list-tools [server] - List tools\n"
-            "6. call-tool <server> <tool> - Call a tool\n"
-            "7. quit - Exit",
+            "1. add-slack [npx] - Add Slack MCP server\n"
+            "2. add-brave [npx] - Add Brave Search MCP server\n"
+            "3. add-all [npx] - Add all available servers\n"
+            "4. list-servers - List all servers\n"
+            "5. start <server> - Start a specific server\n"
+            "6. start-all - Start all configured servers\n"
+            "7. stop <server> - Stop a server\n"
+            "8. list-tools [server] - List tools\n"
+            "9. call-tool <server> <tool> - Call a tool\n"
+            "10. quit - Exit",
             title="Welcome"
         ))
         
@@ -261,10 +314,19 @@ class MCPCLIInterface:
                 elif cmd == "add-slack":
                     use_docker = len(command) < 2 or command[1].lower() != "npx"
                     await self.add_slack_server(use_docker)
+                elif cmd == "add-brave":
+                    use_docker = len(command) < 2 or command[1].lower() != "npx"
+                    await self.add_brave_search_server(use_docker)
+                elif cmd == "add-all":
+                    use_docker = len(command) < 2 or command[1].lower() != "npx"
+                    await self.add_slack_server(use_docker)
+                    await self.add_brave_search_server(use_docker)
                 elif cmd == "list-servers":
                     await self.list_servers()
                 elif cmd == "start" and len(command) > 1:
                     await self.start_server(command[1])
+                elif cmd == "start-all":
+                    await self.start_all_servers()
                 elif cmd == "stop" and len(command) > 1:
                     await self.stop_server(command[1])
                 elif cmd == "list-tools":
@@ -287,8 +349,11 @@ async def main():
     parser = argparse.ArgumentParser(description="MCP Server Manager")
     parser.add_argument("--interactive", "-i", action="store_true", help="Start in interactive mode")
     parser.add_argument("--add-slack", action="store_true", help="Add Slack MCP server")
-    parser.add_argument("--use-npx", action="store_true", help="Use NPX instead of Docker for Slack")
+    parser.add_argument("--add-brave", action="store_true", help="Add Brave Search MCP server")
+    parser.add_argument("--add-all", action="store_true", help="Add all available MCP servers")
+    parser.add_argument("--use-npx", action="store_true", help="Use NPX instead of Docker")
     parser.add_argument("--start", metavar="SERVER", help="Start a specific server")
+    parser.add_argument("--start-all", action="store_true", help="Start all configured servers")
     parser.add_argument("--list-servers", action="store_true", help="List all servers")
     parser.add_argument("--list-tools", metavar="SERVER", nargs="?", const="", help="List tools (optionally for a specific server)")
     parser.add_argument("--call-tool", nargs=2, metavar=("SERVER", "TOOL"), help="Call a specific tool")
@@ -302,8 +367,15 @@ async def main():
             await cli.interactive_mode()
         elif args.add_slack:
             await cli.add_slack_server(use_docker=not args.use_npx)
+        elif args.add_brave:
+            await cli.add_brave_search_server(use_docker=not args.use_npx)
+        elif args.add_all:
+            await cli.add_slack_server(use_docker=not args.use_npx)
+            await cli.add_brave_search_server(use_docker=not args.use_npx)
         elif args.start:
             await cli.start_server(args.start)
+        elif args.start_all:
+            await cli.start_all_servers()
         elif args.list_servers:
             await cli.list_servers()
         elif args.list_tools is not None:
