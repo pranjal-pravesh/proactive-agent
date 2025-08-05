@@ -133,6 +133,43 @@ class MCPManager:
         
         self.add_server(server)
         
+    def add_wolfram_alpha_server(self, name: str = "wolfram-alpha", use_docker: bool = True):
+        """Add Wolfram Alpha MCP server with Docker or NPX"""
+        # Get environment variable
+        wolfram_api_key = os.getenv("WOLFRAM_API_KEY")
+        
+        if not wolfram_api_key:
+            raise ValueError("WOLFRAM_API_KEY must be set in .env file")
+        
+        env_vars = {
+            "WOLFRAM_API_KEY": wolfram_api_key
+        }
+        
+        if use_docker:
+            # Docker version
+            server = MCPServer(
+                name=name,
+                command="docker",
+                args=[
+                    "run", "-i", "--rm",
+                    "-e", "WOLFRAM_API_KEY",
+                    "mcp/wolfram-alpha"
+                ],
+                env=env_vars,
+                transport="stdio"
+            )
+        else:
+            # Use NPX version if available
+            server = MCPServer(
+                name=name,
+                command="npx",
+                args=["-y", "@modelcontextprotocol/server-wolfram-alpha"],
+                env=env_vars,
+                transport="stdio"
+            )
+        
+        self.add_server(server)
+        
     async def start_server(self, server_name: str) -> bool:
         """Start an MCP server"""
         if server_name not in self.servers:

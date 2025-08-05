@@ -53,6 +53,7 @@ BRAVE_API_KEY=your-brave-api-key-here
         print("\n🔗 Setup instructions:")
         print("   Slack: https://playbooks.com/mcp/slack")
         print("   Brave Search: https://brave.com/search/api/")
+        print("   Wolfram Alpha: https://developer.wolframalpha.com/portal/myapps/")
         return False
     
     # Check if Docker is available
@@ -73,6 +74,7 @@ BRAVE_API_KEY=your-brave-api-key-here
     slack_token = os.getenv('SLACK_BOT_TOKEN')
     slack_team = os.getenv('SLACK_TEAM_ID')
     brave_api_key = os.getenv('BRAVE_API_KEY')
+    wolfram_api_key = os.getenv('WOLFRAM_API_KEY')
     
     config_ok = True
     
@@ -86,6 +88,10 @@ BRAVE_API_KEY=your-brave-api-key-here
     
     if not brave_api_key or brave_api_key == 'your-brave-api-key-here':
         print("⚠️  BRAVE_API_KEY not configured in .env (Brave Search MCP will be skipped)")
+        config_ok = False
+    
+    if not wolfram_api_key or wolfram_api_key == 'your-wolfram-api-key-here':
+        print("⚠️  WOLFRAM_API_KEY not configured in .env (Wolfram Alpha MCP will be skipped)")
         config_ok = False
     
     if config_ok:

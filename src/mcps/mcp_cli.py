@@ -78,6 +78,30 @@ class MCPCLIInterface:
         except Exception as e:
             self.console.print(f"[bold red]❌ Error adding Brave Search server: {e}[/bold red]")
     
+    async def add_wolfram_alpha_server(self, use_docker: bool = True):
+        """Add and configure Wolfram Alpha MCP server"""
+        try:
+            self.console.print("[bold blue]Adding Wolfram Alpha MCP Server...[/bold blue]")
+            
+            # Check if .env file exists and has required variables
+            import os
+            if not os.path.exists('.env'):
+                self.console.print("[bold red]No .env file found![/bold red]")
+                self.console.print("Please create a .env file with the following variables:")
+                self.console.print("WOLFRAM_API_KEY=your-wolfram-api-key-here")
+                return
+            
+            self.manager.add_wolfram_alpha_server(use_docker=use_docker)
+            self.console.print(f"[green]✅ Wolfram Alpha server added (using {'Docker' if use_docker else 'NPX'})[/green]")
+            
+        except ValueError as e:
+            self.console.print(f"[bold red]❌ Configuration Error: {e}[/bold red]")
+            self.console.print("\nPlease ensure your .env file contains:")
+            self.console.print("WOLFRAM_API_KEY=your-wolfram-api-key-here")
+            
+        except Exception as e:
+            self.console.print(f"[bold red]❌ Error adding Wolfram Alpha server: {e}[/bold red]")
+    
     async def start_all_servers(self):
         """Start all configured servers"""
         if not self.manager.servers:
@@ -289,14 +313,15 @@ class MCPCLIInterface:
             "Available commands:\n"
             "1. add-slack [npx] - Add Slack MCP server\n"
             "2. add-brave [npx] - Add Brave Search MCP server\n"
-            "3. add-all [npx] - Add all available servers\n"
-            "4. list-servers - List all servers\n"
-            "5. start <server> - Start a specific server\n"
-            "6. start-all - Start all configured servers\n"
-            "7. stop <server> - Stop a server\n"
-            "8. list-tools [server] - List tools\n"
-            "9. call-tool <server> <tool> - Call a tool\n"
-            "10. quit - Exit",
+            "3. add-wolfram [npx] - Add Wolfram Alpha MCP server\n"
+            "4. add-all [npx] - Add all available servers\n"
+            "5. list-servers - List all servers\n"
+            "6. start <server> - Start a specific server\n"
+            "7. start-all - Start all configured servers\n"
+            "8. stop <server> - Stop a server\n"
+            "9. list-tools [server] - List tools\n"
+            "10. call-tool <server> <tool> - Call a tool\n"
+            "11. quit - Exit",
             title="Welcome"
         ))
         
@@ -317,10 +342,14 @@ class MCPCLIInterface:
                 elif cmd == "add-brave":
                     use_docker = len(command) < 2 or command[1].lower() != "npx"
                     await self.add_brave_search_server(use_docker)
+                elif cmd == "add-wolfram":
+                    use_docker = len(command) < 2 or command[1].lower() != "npx"
+                    await self.add_wolfram_alpha_server(use_docker)
                 elif cmd == "add-all":
                     use_docker = len(command) < 2 or command[1].lower() != "npx"
                     await self.add_slack_server(use_docker)
                     await self.add_brave_search_server(use_docker)
+                    await self.add_wolfram_alpha_server(use_docker)
                 elif cmd == "list-servers":
                     await self.list_servers()
                 elif cmd == "start" and len(command) > 1:
@@ -350,6 +379,7 @@ async def main():
     parser.add_argument("--interactive", "-i", action="store_true", help="Start in interactive mode")
     parser.add_argument("--add-slack", action="store_true", help="Add Slack MCP server")
     parser.add_argument("--add-brave", action="store_true", help="Add Brave Search MCP server")
+    parser.add_argument("--add-wolfram", action="store_true", help="Add Wolfram Alpha MCP server")
     parser.add_argument("--add-all", action="store_true", help="Add all available MCP servers")
     parser.add_argument("--use-npx", action="store_true", help="Use NPX instead of Docker")
     parser.add_argument("--start", metavar="SERVER", help="Start a specific server")
@@ -369,9 +399,12 @@ async def main():
             await cli.add_slack_server(use_docker=not args.use_npx)
         elif args.add_brave:
             await cli.add_brave_search_server(use_docker=not args.use_npx)
+        elif args.add_wolfram:
+            await cli.add_wolfram_alpha_server(use_docker=not args.use_npx)
         elif args.add_all:
             await cli.add_slack_server(use_docker=not args.use_npx)
             await cli.add_brave_search_server(use_docker=not args.use_npx)
+            await cli.add_wolfram_alpha_server(use_docker=not args.use_npx)
         elif args.start:
             await cli.start_server(args.start)
         elif args.start_all:
