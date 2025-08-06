@@ -8,8 +8,8 @@ import json
 import sys
 import os
 
-# Add the src directory to the Python path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
+# Add the mcps directory to the Python path
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
 async def test_hub_server():
     """Test the MCP Hub Server functionality"""
@@ -133,7 +133,7 @@ async def test_hub_server_offline():
     print("🧪 Testing MCP Hub Server (offline mode)...")
     
     try:
-        from mcps.mcp_hub_server import MCPHubServer
+        from mcp_hub_server import MCPHubServer
         
         # Create hub server instance
         hub = MCPHubServer(host="127.0.0.1", port=8000)

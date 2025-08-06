@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """
 MCP Hub Server Runner
-Provides a simple way to start the MCP hub server with various configurations.
+Runs the MCP Hub Server from the mcps directory
 """
 import asyncio
 import argparse
 import sys
 import os
 
-# Add the src directory to the Python path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
+# Add the current directory to the Python path
+sys.path.insert(0, os.path.dirname(__file__))
 
-from mcps.mcp_hub_server import MCPHubServer
+from mcp_hub_server import MCPHubServer
 
 async def main():
     parser = argparse.ArgumentParser(
@@ -20,19 +20,19 @@ async def main():
         epilog="""
 Examples:
   # Start hub server with default settings
-  python run_mcp_hub.py
+  python run_hub.py
 
   # Start with custom host and port
-  python run_mcp_hub.py --host 127.0.0.1 --port 9000
+  python run_hub.py --host 127.0.0.1 --port 9000
 
   # Start and automatically add all available servers
-  python run_mcp_hub.py --add-all-servers
+  python run_hub.py --add-all-servers
 
   # Start with specific servers only
-  python run_mcp_hub.py --add-slack --add-brave
+  python run_hub.py --add-slack --add-brave
 
   # Start in development mode (localhost only)
-  python run_mcp_hub.py --dev
+  python run_hub.py --dev
         """
     )
     

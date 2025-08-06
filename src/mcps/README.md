@@ -1,157 +1,216 @@
-# MCP (Model Context Protocol) Integration
+# MCP Hub Server
 
-This directory contains the MCP server integration for the proactive agent. It allows you to connect to various MCP servers like Slack, GitHub, and others to extend the agent's capabilities.
+A centralized hub server that provides a unified HTTP API for all MCP (Model Context Protocol) tools. This allows external clients to discover and call tools from multiple MCP servers through a single interface.
+
+## 📁 Project Structure
+
+```
+src/mcps/
+├── README.md                    # This file
+├── DEPLOYMENT_GUIDE.md          # Comprehensive deployment guide
+├── mcp_hub_server.py           # Main hub server implementation
+├── mcp_manager.py              # MCP server management
+├── mcp_cli.py                  # Command-line interface
+├── tool_adapter.py             # Unified tool interface
+├── run_hub.py                  # Hub server runner
+├── deployment/                 # Deployment configurations
+│   ├── Dockerfile              # Production Docker container
+│   ├── docker-compose.yml      # Local deployment with monitoring
+│   ├── railway.json            # Railway cloud deployment
+│   ├── render.yaml             # Render cloud deployment
+│   ├── deploy.sh               # Automated deployment script
+│   └── DEPLOYMENT_QUICKSTART.md # Quick deployment guide
+├── examples/                   # Example clients and tests
+│   ├── mcp_hub_client.py       # Example client implementation
+│   └── test_mcp_hub.py         # Test scripts
+└── configs/                    # Configuration files (future use)
+```
 
 ## 🚀 Quick Start
 
-1. **Setup Environment**:
-   ```bash
-   python setup_mcp.py
-   ```
-   This will create a `.env` file template if it doesn't exist.
+### Local Development
 
-2. **Configure Slack (if using Slack MCP)**:
-   - Edit the `.env` file with your Slack bot token and team ID
-   - Get these from your Slack app configuration
-
-3. **Test the Integration**:
-   ```bash
-   python setup_mcp.py
-   ```
-   This will test the MCP connection and list available tools.
-
-## 🛠️ Usage
-
-### Interactive CLI Mode
 ```bash
-python -m src.mcps.mcp_cli --interactive
+# Navigate to mcps directory
+cd src/mcps
+
+# Start hub server
+python run_hub.py --dev --add-all-servers
 ```
 
-Commands available in interactive mode:
-- `add-slack` - Add Slack MCP server (Docker or NPX)
-- `list-servers` - Show all configured servers
-- `start <server>` - Start a specific server
-- `stop <server>` - Stop a specific server
-- `list-tools [server]` - List available tools
-- `call-tool <server> <tool>` - Interactively call a tool
-- `quit` - Exit
+### Local Docker Deployment
 
-### Command Line Usage
 ```bash
-# Add Slack server
-python -m src.mcps.mcp_cli --add-slack
-
-# Start a server
-python -m src.mcps.mcp_cli --start slack
-
-# List all tools
-python -m src.mcps.mcp_cli --list-tools
-
-# List tools for specific server
-python -m src.mcps.mcp_cli --list-tools slack
+# From project root
+./src/mcps/deployment/deploy.sh local
 ```
 
-## 📋 Available Tools (Slack MCP)
+### Cloud Deployment
 
-Once connected to Slack MCP server, you'll have access to these tools:
-
-- **slack_list_channels** - List public channels in workspace
-- **slack_post_message** - Send messages to channels
-- **slack_reply_to_thread** - Reply to message threads
-- **slack_add_reaction** - Add emoji reactions to messages
-- **slack_get_channel_history** - Retrieve channel message history
-- **slack_get_thread_replies** - Get all replies in a thread
-- **slack_get_users** - List workspace users
-- **slack_get_user_profile** - Get detailed user profile
-
-## 🐳 Docker vs NPX
-
-The Slack MCP server can run using either:
-
-- **Docker** (default): `mcp/slack` container
-- **NPX**: `@modelcontextprotocol/server-slack` package
-
-Use Docker for production, NPX for development/testing.
-
-## 🔧 Configuration
-
-### Environment Variables (.env file)
 ```bash
-# Required for Slack MCP
-SLACK_BOT_TOKEN=xoxb-your-bot-token
-SLACK_TEAM_ID=T01234567
+# Railway (easiest)
+./src/mcps/deployment/deploy.sh railway
 
-# Optional
-SLACK_CHANNEL_IDS=C01234567,C76543210
+# Render
+./src/mcps/deployment/deploy.sh render
 ```
 
-### Slack App Setup
-1. Create a Slack app at https://api.slack.com/apps
-2. Add these Bot Token Scopes:
-   - `channels:history`
-   - `channels:read`
-   - `chat:write`
-   - `reactions:write`
-   - `users:read`
-   - `users.profile:read`
-3. Install app to workspace
-4. Copy Bot User OAuth Token to `.env`
+## 🔧 Core Components
 
-## 🔌 Adding New MCP Servers
+### `mcp_hub_server.py`
+- FastAPI-based HTTP server
+- Unified API for all MCP tools
+- Auto-generated documentation
+- Health checks and monitoring
 
-To add support for other MCP servers:
+### `mcp_manager.py`
+- Manages MCP server connections
+- Handles different transport protocols (stdio, HTTP, SSE)
+- Server lifecycle management
+- Tool discovery
 
-1. Extend `MCPManager.add_server()` method
-2. Add configuration in `mcp_cli.py`
-3. Update environment template in `setup_mcp.py`
+### `tool_adapter.py`
+- Unified interface for all MCP protocols
+- Transparent tool calling
+- Protocol abstraction layer
 
-Example:
+### `mcp_cli.py`
+- Interactive command-line interface
+- Server management commands
+- Tool testing and debugging
+
+## 📋 API Endpoints
+
+- `GET /` - Server status and health
+- `GET /servers` - List all MCP servers
+- `GET /tools` - List all available tools
+- `GET /tools/{server}` - List tools from specific server
+- `GET /tools/info/{tool}` - Get tool details
+- `POST /tools/call` - Call a tool
+- `POST /servers/{name}/start` - Start a server
+- `POST /servers/{name}/stop` - Stop a server
+- `POST /servers/start-all` - Start all servers
+- `POST /servers/stop-all` - Stop all servers
+
+## 🛠️ Usage Examples
+
+### Python Client
+
 ```python
-manager.add_server(MCPServer(
-    name="github",
-    command="npx",
-    args=["-y", "@modelcontextprotocol/server-github"],
-    env={"GITHUB_TOKEN": os.getenv("GITHUB_TOKEN")},
-    transport="stdio"
-))
+import asyncio
+import aiohttp
+
+async def use_mcp_hub():
+    async with aiohttp.ClientSession() as session:
+        # List all tools
+        async with session.get("http://localhost:8000/tools") as response:
+            tools = await response.json()
+            print(f"Available tools: {len(tools)}")
+        
+        # Call a tool
+        payload = {
+            "tool_name": "query-wolfram-alpha",
+            "arguments": {"query": "solve x^2 + 5x + 6 = 0"}
+        }
+        async with session.post("http://localhost:8000/tools/call", json=payload) as response:
+            result = await response.json()
+            print(f"Result: {result}")
+
+asyncio.run(use_mcp_hub())
 ```
 
-## 🧪 Testing
+### Command Line
 
-Run the test script to verify everything works:
 ```bash
-python test_mcp.py
+# Start hub server
+python run_hub.py --add-all-servers
+
+# Test with client
+python examples/mcp_hub_client.py --demo
+
+# Run tests
+python examples/test_mcp_hub.py --offline
 ```
 
-## 🔍 Troubleshooting
+## 🔒 Security
 
-### Common Issues
+- Environment variable management for API keys
+- Non-root Docker containers
+- Health checks and monitoring
+- Rate limiting ready
+- Authentication ready for production
 
-1. **"SLACK_BOT_TOKEN not configured"**
-   - Check your `.env` file has the correct token
-   - Ensure token starts with `xoxb-`
+## 📊 Monitoring
 
-2. **"Failed to start server"**
-   - Check Docker is running (for Docker mode)
-   - Try NPX mode: `python -m src.mcps.mcp_cli --add-slack --use-npx`
+- Health check endpoints
+- Prometheus metrics (optional)
+- Grafana dashboards (optional)
+- Structured logging
+- Performance monitoring
 
-3. **"Permission denied" errors**
-   - Verify Slack app has required scopes
-   - Check app is installed to workspace
+## 🌐 Deployment
 
-4. **"No tools available"**
-   - Server may not have started properly
-   - Check logs for connection errors
-
-### Debug Mode
-Set logging level to DEBUG in your scripts:
-```python
-import logging
-logging.basicConfig(level=logging.DEBUG)
+### Local
+```bash
+./deployment/deploy.sh local
 ```
 
-## 📚 Resources
+### Railway (Recommended)
+```bash
+./deployment/deploy.sh railway
+```
 
-- [MCP Specification](https://modelcontextprotocol.io/)
-- [Slack MCP Server](https://playbooks.com/mcp/slack)
-- [Docker MCP Servers](https://github.com/modelcontextprotocol/servers) 
+### Render
+```bash
+./deployment/deploy.sh render
+```
+
+### Custom
+See `deployment/DEPLOYMENT_GUIDE.md` for detailed instructions.
+
+## 🔄 Development
+
+### Adding New MCP Servers
+
+1. Add server configuration to `mcp_manager.py`
+2. Add API endpoints to `mcp_hub_server.py`
+3. Update deployment configurations if needed
+
+### Testing
+
+```bash
+# Run offline tests
+python examples/test_mcp_hub.py --offline
+
+# Run online tests (requires running server)
+python examples/test_mcp_hub.py
+
+# Test client
+python examples/mcp_hub_client.py --demo
+```
+
+## 📚 Documentation
+
+- **API Docs**: Available at `/docs` when server is running
+- **Deployment Guide**: `deployment/DEPLOYMENT_GUIDE.md`
+- **Quick Start**: `deployment/DEPLOYMENT_QUICKSTART.md`
+- **Examples**: `examples/` directory
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests
+5. Submit a pull request
+
+## 📞 Support
+
+- Check the deployment guide for troubleshooting
+- Review API documentation at `/docs`
+- Check server logs for detailed error messages
+- Test with the provided examples
+
+---
+
+**Your MCP Hub Server is now organized and ready for production use!** 🎉 
